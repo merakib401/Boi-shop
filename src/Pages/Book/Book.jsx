@@ -1,26 +1,35 @@
+import { Star } from "lucide-react";
+import { Link } from "react-router";
+
 export default function Book({ book }) {
-//   console.log(book);
-  const {bookName , author , image , rating ,} = book
+  //   console.log(book);
+  const { bookName, author, image, rating, category, tags , bookId } = book;
 
   return (
-    <div className="card bg-base-100 w-96 shadow-sm">
-      <figure className="px-10 pt-10">
-        <img
-          src={image}
-          alt="Shoes"
-          className="rounded-xl"
-        />
-      </figure>
-      <div className="card-body items-center text-center">
-        <h2 className="card-title">{bookName}</h2>
-        <p>
-          A card component has a figure, a body part, and inside body there are
-          title and actions parts
-        </p>
-        <div className="card-actions">
-          <button className="btn btn-primary">Buy Now</button>
+    <Link to={`bookDetail/${bookId}`}>
+      <div className="card bg-base-100 w-96 shadow-sm p-4 border border-gray-200">
+        <figure className="p-8 bg-gray-200 rounded-2xl">
+          <img src={image} alt="Shoes" className="rounded-xl h-[166px]" />
+        </figure>
+        <div className="card-body ">
+          <div className=" flex gap-10">
+            {tags.map((tag) => (
+              <button>{tag}</button>
+            ))}
+          </div>
+          <h2 className="card-title text-2xl">{bookName}</h2>
+          <p className="font-semibold">By : {author}</p>
+          <div className="border-t-1 border-dashed"></div>
+          <div className="card-actions justify-between">
+            {/* <button className=" btn-primary">Buy Now</button> */}
+            <div>{category}</div>
+            <div className="flex gap-2 items-center">
+              Rating: {rating}
+              <Star />
+            </div>
+          </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 }
