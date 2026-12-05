@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import Book from "./Book/Book";
 
 export default function Books({ books }) {
-  console.log(books);
+  // console.log(books);
 
   return (
     <div>

@@ -14,7 +14,7 @@ export default function Book({ book }) {
         <div className="card-body ">
           <div className=" flex gap-10">
             {tags.map((tag) => (
-              <button>{tag}</button>
+              <button key={tag.index}>{tag}</button>
             ))}
           </div>
           <h2 className="card-title text-2xl">{bookName}</h2>

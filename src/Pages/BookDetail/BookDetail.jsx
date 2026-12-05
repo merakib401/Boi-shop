@@ -1,4 +1,5 @@
 import { useLoaderData, useParams } from "react-router";
+import { addStoreDB } from "../../utility/storeDB";
 
 export default function BookDetail() {
   const { id } = useParams();
@@ -17,7 +18,12 @@ export default function BookDetail() {
     publisher,
     yearOfPublishing,
   } = singleBook;
-  console.log(id, singleBook);
+  // console.log(id, singleBook);
+
+  const handleReadList = id =>{
+addStoreDB (id)
+  }
+
 
   return (
     <div className="">
@@ -32,13 +38,13 @@ export default function BookDetail() {
           <div className="border-t-1 "></div>
           <div className="text-xl">{category}</div>
           <div className="border-t-1 "></div>
-          <p>{review}</p>
+          <p><span className="font-semibold"> Review :</span> {review}</p>
           <div className="flex gap-10">
             {" "}
             Tag
             <div className=" flex gap-10">
               {tags.map((tag) => (
-                <button>{tag}</button>
+                <button key={tag.index}>{tag}</button>
               ))}
             </div>
           </div>
@@ -50,7 +56,7 @@ export default function BookDetail() {
             <p>Rating: {rating}</p>
           </div>
           <div className="card-actions ">
-            <button className="btn">Read</button>
+            <button onClick={() => handleReadList(id)} className="btn btn-primary">Read</button>
             <button className="btn btn-primary">Wishlist</button>
           </div>
         </div>

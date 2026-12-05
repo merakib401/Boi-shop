@@ -13,7 +13,7 @@ export const router = createBrowserRouter([
    children: [
     {
         index : true,
-        loader :() => fetch('books.json'),
+        loader :() => fetch('/books.json').then(res => res.json()),
         path : "/",
         Component : Home
     },
